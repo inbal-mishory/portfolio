@@ -1,0 +1,472 @@
+@font-face {
+  font-family: "Federo";
+  src: url("assets/fonts/federo.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("assets/fonts/space-grotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+:root {
+  --ink: #171717;
+  --grey: #585858;
+  --red: #e33038;
+  --blue: #2455a4;
+  --yellow: #f5df21;
+  --olive: #9da864;
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+.skip {
+  position: absolute;
+  left: 8px;
+  top: -60px;
+  z-index: 100;
+  padding: 8px 12px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.skip:focus {
+  top: 8px;
+}
+
+/*
+  The layout is designed on a 1440px wide canvas (1430px inside the 5px grid frame).
+  --k scales the header, --u scales everything inside the stage.
+*/
+.site {
+  max-width: 1440px;
+  margin: 0 auto;
+  container-type: inline-size;
+  --k: calc(100cqw / 1440);
+  --header: calc(98 * var(--k));
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header);
+  background: #fff;
+  border-bottom: calc(5 * var(--k)) solid var(--ink);
+}
+
+.brand {
+  position: absolute;
+  left: calc(9 * var(--k));
+  top: calc(7 * var(--k));
+  width: calc(134 * var(--k));
+  height: calc(79 * var(--k));
+}
+
+.brand img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.nav a {
+  position: absolute;
+  left: calc(var(--x) * var(--k));
+  top: calc(35 * var(--k));
+  font-size: calc(17 * var(--k));
+  font-weight: 500;
+  text-decoration: none;
+  line-height: normal;
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 2px;
+}
+
+/* Stage: black background shows through as the grid lines */
+.frame {
+  padding: 0 5px 5px;
+  background: var(--ink);
+}
+
+.stage {
+  position: relative;
+  height: calc(2057 * (100cqw - 10px) / 1430);
+  container-type: inline-size;
+  --u: calc(100cqw / 1430);
+  background: var(--ink);
+}
+
+[id] {
+  scroll-margin-top: var(--header);
+}
+
+#work {
+  scroll-margin-top: calc(var(--header) + 45 * var(--u));
+}
+
+.project {
+  display: contents;
+  cursor: pointer;
+}
+
+/* Absolutely positioned cell, all values in design pixels */
+.c {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  background: var(--bg, #fff);
+  overflow: hidden;
+  z-index: var(--z, 1);
+}
+
+.stripe {
+  z-index: 3;
+}
+
+.rules {
+  display: contents;
+}
+
+.rules i {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  background: var(--bg, var(--ink));
+  z-index: 4;
+}
+
+/* Text */
+.t {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  margin: 0;
+  font-size: calc(var(--fs, 12) * var(--u));
+  font-weight: 400;
+  line-height: normal;
+  white-space: pre;
+  color: var(--ink);
+}
+
+.t.wrap,
+.bio {
+  white-space: normal;
+  width: calc(var(--tw) * var(--u));
+}
+
+.idx {
+  --fs: 12;
+  font-weight: 500;
+  color: var(--grey);
+}
+
+.ttl {
+  --fs: 40;
+  font-weight: 700;
+}
+
+.desc {
+  color: var(--grey);
+}
+
+.desc.ink {
+  color: var(--ink);
+}
+
+.name {
+  --fs: 98;
+  font-family: "Federo", serif;
+  font-weight: 400;
+}
+
+.h2 {
+  --fs: 54;
+  font-family: "Federo", serif;
+  font-weight: 400;
+}
+
+.contact-title {
+  --fs: 58;
+}
+
+.headline {
+  --fs: 36;
+  font-weight: 700;
+}
+
+.disciplines {
+  --fs: 19;
+  color: #141414;
+}
+
+.bio {
+  --fs: 18;
+  line-height: calc(22 * var(--u));
+}
+
+.bio p {
+  margin: 0;
+}
+
+.hint {
+  --fs: 18;
+  color: var(--grey);
+}
+
+.copy {
+  --fs: 20;
+}
+
+.links-title {
+  --fs: 27;
+  font-weight: 700;
+}
+
+.links ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links li {
+  --fs: 20;
+  font-weight: 500;
+}
+
+.links a {
+  text-decoration: none;
+}
+
+.links a:hover,
+.links a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+/* Hover-to-reveal tiles */
+.tile > * {
+  --u: calc(100cqw / var(--w));
+}
+
+.tile {
+  container-type: inline-size;
+}
+
+.art,
+.win {
+  position: absolute;
+  left: calc(var(--ax) * var(--u));
+  top: calc(var(--ay) * var(--u));
+  width: calc(var(--aw) * var(--u));
+  height: calc(var(--ah) * var(--u));
+}
+
+.win {
+  overflow: hidden;
+}
+
+.win > * {
+  --u: calc(100cqw / var(--w));
+}
+
+img.art {
+  display: block;
+  object-fit: cover;
+  max-width: none;
+}
+
+.tile .t {
+  position: absolute;
+}
+
+.curtain {
+  position: absolute;
+  inset: 0;
+  background: var(--curtain);
+  transition: transform 0.6s var(--ease);
+  will-change: transform;
+}
+
+.tile:hover .curtain,
+.project:hover .curtain,
+.project:focus-visible .curtain {
+  transform: translateX(var(--slide, 100%));
+}
+
+.project:focus-visible .label {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+}
+
+.project:hover .label .ttl,
+.project:focus-visible .label .ttl {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .curtain {
+    transition: none;
+  }
+}
+
+/* Small screens: stack the composition instead of scaling it down further */
+@media (max-width: 1000px) {
+  .site {
+    --k: 0.6px;
+    --header: 59px;
+  }
+
+  .nav {
+    position: absolute;
+    right: 16px;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .nav a {
+    position: static;
+    font-size: 15px;
+  }
+
+  .stage {
+    --u: 1px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  #work {
+    scroll-margin-top: var(--header);
+  }
+
+  .c.deco,
+  .rules {
+    display: none;
+  }
+
+  .c {
+    position: static;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .t {
+    position: static;
+    white-space: normal;
+    width: auto;
+  }
+
+  .t.wrap,
+  .bio {
+    width: auto;
+  }
+
+  .stripe {
+    height: 12px;
+    padding: 0;
+  }
+
+  .name {
+    font-size: clamp(52px, 15vw, 98px);
+  }
+
+  .h2,
+  .contact-title {
+    font-size: clamp(36px, 8vw, 54px);
+  }
+
+  .headline {
+    margin-top: 24px;
+  }
+
+  .ttl {
+    font-size: 34px;
+  }
+
+  .idx {
+    font-size: 12px;
+  }
+
+  .links ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .links li {
+    position: static;
+  }
+
+  .tile {
+    position: relative;
+    display: block;
+    padding: 0;
+    width: 100%;
+    aspect-ratio: var(--w) / var(--h);
+  }
+
+  .tile .t {
+    position: absolute;
+    white-space: pre;
+  }
+
+  .tile .curtain {
+    display: none;
+  }
+
+  .tile.portrait {
+    width: min(100%, 280px);
+  }
+}
+
