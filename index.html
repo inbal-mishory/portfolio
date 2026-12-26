@@ -10,205 +10,12 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="styles-en.css">
   <style>
-    /* PROJECT OVERLAY frames — Portfolio.fig, 26 Dec 2026.
-       Position the artwork and captions in the reference canvas, without changing the page grid. */
-    dialog.project-modal[data-overlay] {
-      width: min(1080px, calc(100vw - 32px), calc((100dvh - 32px) * 1080 / 710));
-      height: auto;
-      aspect-ratio: 1080 / 710;
-      max-width: none;
-      max-height: none;
-      margin: auto;
-      padding: 0;
-      border: 0;
-      box-shadow: inset 0 0 0 4px var(--ink);
-      container-type: inline-size;
-      overflow: hidden;
-    }
-    dialog.project-modal[data-overlay] .modal-panel {
-      --u: calc(100cqw / 1080);
-      position: relative;
-      width: 100%;
-      height: 100%;
-      max-height: none;
-      padding: 0;
-      overflow: hidden;
-    }
-    dialog.project-modal[data-overlay] [hidden] { display: none !important; }
-    dialog.project-modal[data-overlay] .modal-title {
-      position: absolute;
-      top: calc(var(--title-y) * var(--u));
-      inset-inline-start: calc(var(--title-x) * var(--u));
-      inset-inline-end: calc(80 * var(--u));
-      margin: 0;
-      font: 400 calc(var(--title-fs) * var(--u)) / 1.18 "Federo", Arial, sans-serif;
-      text-align: start;
-    }
-    dialog.project-modal[data-overlay] .modal-description {
-      position: absolute;
-      top: calc(var(--description-y) * var(--u));
-      left: calc(var(--description-x) * var(--u));
-      width: calc(var(--description-w) * var(--u));
-      margin: 0;
-      color: var(--ink);
-      font: 400 calc(var(--description-fs) * var(--u)) / 1.25 "Space Grotesk", Arial, sans-serif;
-      text-align: start;
-    }
-    dialog.project-modal[data-overlay] .modal-divider {
-      position: absolute;
-      top: calc(var(--divider-y) * var(--u));
-      left: calc(var(--divider-x) * var(--u));
-      width: calc(var(--divider-w) * var(--u));
-      height: calc(2 * var(--u));
-      background: var(--ink);
-    }
-    dialog.project-modal[data-overlay] .modal-close {
-      position: absolute;
-      left: calc(var(--close-x) * var(--u));
-      top: calc(var(--close-y) * var(--u));
-      right: auto;
-      display: grid;
-      place-items: center;
-      float: none;
-      width: calc(36 * var(--u));
-      height: calc(36 * var(--u));
-      z-index: 3;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      color: var(--ink);
-      background: transparent;
-      font-size: 0;
-      cursor: pointer;
-    }
-    dialog.project-modal[data-overlay] .modal-close::before {
-      content: "×";
-      font: 500 calc(var(--close-fs) * var(--u)) / 1 "Space Grotesk", Arial, sans-serif;
-    }
-    dialog.project-modal[data-overlay] .modal-detail-gallery,
-    dialog.project-modal[data-overlay] .modal-detail-text { display: contents; }
-    dialog.project-modal[data-overlay] .modal-detail-gallery img {
-      position: absolute;
-      left: calc(var(--x) * var(--u));
-      top: calc(var(--y) * var(--u));
-      width: calc(var(--w) * var(--u));
-      height: calc(var(--h) * var(--u));
-      display: block;
-      object-fit: var(--fit, cover);
-      object-position: var(--position, center);
-    }
-    dialog.project-modal[data-overlay] .modal-detail-text p {
-      position: absolute;
-      left: calc(var(--x) * var(--u));
-      top: calc(var(--y) * var(--u));
-      width: calc(var(--w) * var(--u));
-      margin: 0;
-      color: #000;
-      font: 400 calc(var(--fs) * var(--u)) / 1.23 "Space Grotesk", Arial, sans-serif;
-      text-align: start;
-      overflow-wrap: break-word;
-    }
-    dialog.project-modal[data-overlay] .modal-detail-text strong { display: block; font-weight: 700; }
-    dialog.project-modal[data-overlay] .modal-link {
-      position: absolute;
-      top: calc(var(--link-y) * var(--u));
-      left: calc(var(--link-x) * var(--u));
-      width: calc(var(--link-w) * var(--u));
-      min-height: calc(var(--link-h) * var(--u));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0;
-      padding: calc(8 * var(--u));
-      color: #fff;
-      background: var(--ink);
-      font: 700 calc(20 * var(--u)) / 1.3 "Space Grotesk", Arial, sans-serif;
-      white-space: nowrap;
-      text-decoration: none;
-    }
-    dialog.project-modal[data-overlay] .modal-link[aria-disabled="true"] { cursor: not-allowed; }
-    dialog.project-modal[data-overlay] .modal-link:not([aria-disabled="true"]):hover { background: var(--blue); }
-    dialog.project-modal[data-overlay]:lang(he) .modal-description,
-    dialog.project-modal[data-overlay]:lang(he) .modal-detail-text p {
-      font-family: "Helvetica LT Pro", Arial, sans-serif;
-    }
-    dialog.project-modal[data-overlay]:lang(he) .modal-link {
-      font: 700 calc(18 * var(--u)) / 1.3 "Helvetica LT Pro", Arial, sans-serif;
-    }
-    @media (max-width: 760px), (max-height: 520px) {
-      dialog.project-modal[data-overlay] {
-        width: min(1080px, calc(100vw - 24px));
-        height: min(710px, calc(100dvh - 24px));
-        aspect-ratio: auto;
-      }
-      dialog.project-modal[data-overlay] .modal-panel { padding: 24px; overflow: auto; }
-      dialog.project-modal[data-overlay] .modal-close {
-        position: sticky;
-        top: 0;
-        left: auto;
-        margin-inline-start: auto;
-        margin-bottom: -36px;
-        width: 36px;
-        height: 36px;
-        background: #fff;
-      }
-      dialog.project-modal[data-overlay] .modal-close::before { font-size: 26px; }
-      dialog.project-modal[data-overlay] .modal-title {
-        position: static;
-        margin-bottom: 12px;
-        padding-inline-end: 40px;
-        font-size: clamp(26px, 5vw, 40px);
-      }
-      dialog.project-modal[data-overlay] .modal-description {
-        position: static;
-        width: auto;
-        margin: 0 0 16px;
-        font-size: 16px;
-        line-height: 1.4;
-      }
-      dialog.project-modal[data-overlay] .modal-divider { position: static; width: 100%; height: 2px; margin-bottom: 20px; }
-      dialog.project-modal[data-overlay] .modal-detail-gallery {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
-        justify-items: center;
-        align-items: center;
-        margin-bottom: 24px;
-      }
-      dialog.project-modal:is([data-overlay="bondog"],[data-overlay="pov"]) .modal-detail-gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      dialog.project-modal[data-overlay] .modal-detail-gallery img {
-        position: static;
-        width: min(100%, 500px);
-        height: auto;
-        object-fit: contain;
-      }
-      dialog.project-modal[data-overlay="alec"] .modal-detail-gallery img[src$="alec-pic1.png"] { width: min(100%, 180px); }
-      dialog.project-modal[data-overlay] .modal-detail-text { display: grid; gap: 16px; margin-bottom: 24px; }
-      dialog.project-modal[data-overlay] .modal-detail-text p {
-        position: static;
-        width: auto;
-        font-size: 16px;
-        line-height: 1.4;
-      }
-      dialog.project-modal[data-overlay] .modal-link,
-      dialog.project-modal[data-overlay]:lang(he) .modal-link {
-        position: static;
-        width: fit-content;
-        min-height: 0;
-        margin-inline-start: auto;
-        padding: 10px 14px;
-        font-size: 17px;
-      }
-    }
-
-    dialog.project-modal[data-overlay="alec"] { --title-x:38;--title-y:26;--title-fs:40;--description-x:40;--description-y:94;--description-w:980;--description-fs:18;--close-x:1015.36;--close-y:22.5;--close-fs:22;--divider-x:40;--divider-y:122;--divider-w:1000;--link-x:879;--link-y:629;--link-w:162.18;--link-h:46; }
-    dialog.project-modal[data-overlay="bondog"] { --title-x:37;--title-y:22;--title-fs:40;--description-x:40.95;--description-y:67.77;--description-w:980;--description-fs:18;--close-x:1018.5;--close-y:21;--close-fs:20;--divider-x:40.95;--divider-y:94;--divider-w:999.05;--link-x:856;--link-y:634;--link-w:183;--link-h:46; }
-    dialog.project-modal[data-overlay="pov"] { --title-x:38;--title-y:42;--title-fs:45;--description-x:40;--description-y:109;--description-w:980;--description-fs:20;--close-x:1015.5;--close-y:21;--close-fs:20;--divider-x:40;--divider-y:196;--divider-w:1000; }
-    dialog.project-modal[data-overlay="movo"] { --title-x:37;--title-y:27;--title-fs:40;--description-x:40.95;--description-y:75.77;--description-w:1002.05;--description-fs:18;--close-x:1019.5;--close-y:38.5;--close-fs:24;--divider-x:40.95;--divider-y:104;--divider-w:999.05;--link-x:856;--link-y:628;--link-w:183;--link-h:46; }
-    dialog.project-modal[data-overlay="bauhaus"] { --title-x:38;--title-y:21;--title-fs:45;--description-x:40;--description-y:84;--description-w:980;--description-fs:20;--close-x:1018.5;--close-y:21;--close-fs:20;--divider-x:40;--divider-y:176;--divider-w:1000; }
-    dialog.project-modal[data-overlay="refit"] { --title-x:38;--title-y:42;--title-fs:40;--description-x:40;--description-y:91;--description-w:868.78;--description-fs:20;--close-x:1018.5;--close-y:21;--close-fs:20;--divider-x:40;--divider-y:148;--divider-w:1000;--link-x:862.87;--link-y:629;--link-w:183;--link-h:46; }
+    dialog.project-modal[data-overlay="alec"] { --title-x:38;--title-y:44;--title-fs:40;--description-x:40;--description-y:94;--description-w:980;--description-fs:18;--close-x:1015.86;--close-y:29;--close-fs:40;--divider-x:40;--divider-y:122;--divider-w:1000;--link-x:879;--link-y:629;--link-w:162.18;--link-h:46; }
+    dialog.project-modal[data-overlay="bondog"] { --title-x:37;--title-y:22;--title-fs:40;--description-x:40.95;--description-y:67.77;--description-w:980;--description-fs:18;--close-x:1014.5;--close-y:35.5;--close-fs:40;--divider-x:40.95;--divider-y:94;--divider-w:999.05;--link-x:856;--link-y:634;--link-w:183;--link-h:46; }
+    dialog.project-modal[data-overlay="pov"] { --title-x:38;--title-y:42;--title-fs:45;--description-x:40;--description-y:109;--description-w:980;--description-fs:20;--close-x:1014.5;--close-y:33.5;--close-fs:40;--divider-x:40;--divider-y:196;--divider-w:1000; }
+    dialog.project-modal[data-overlay="movo"] { --title-x:37;--title-y:27;--title-fs:40;--description-x:40.95;--description-y:75.77;--description-w:1002.05;--description-fs:18;--close-x:1015.5;--close-y:20.5;--close-fs:40;--divider-x:40.95;--divider-y:104;--divider-w:999.05;--link-x:856;--link-y:628;--link-w:183;--link-h:46; }
+    dialog.project-modal[data-overlay="bauhaus"] { --title-x:38;--title-y:52;--title-fs:45;--description-x:40;--description-y:117;--description-w:957.26;--description-fs:20;--close-x:1015.5;--close-y:33.5;--close-fs:40;--divider-x:40;--divider-y:176;--divider-w:1000; }
+    dialog.project-modal[data-overlay="refit"] { --title-x:38;--title-y:42;--title-fs:40;--description-x:40;--description-y:91;--description-w:868.78;--description-fs:20;--close-x:1015.5;--close-y:33.5;--close-fs:40;--divider-x:40;--divider-y:148;--divider-w:1000;--link-x:862.87;--link-y:629;--link-w:183;--link-h:46; }
   </style>
   <script src="modal.js" defer></script>
 </head>
@@ -305,12 +112,12 @@
       <div class="g featured-row">
         <div class="g featured-column">
           <div class="g website-row">
-            <article class="project" data-project-modal data-overlay="alec" data-project-url="https://alecmishory.com" 
+            <article class="project" data-project-modal data-overlay="alec" data-project-url="https://www.alecmishory.com/pages/media"
               aria-label="Alec Mishory — Website, featured project" data-modal-title="Alec Mishory" data-modal-description="A personal website for an art historian, author and curator." data-modal-link-label="Visit website ↗">
               <div class="cell label" style="--px:24;--pt:17;--gt:12;--gd:11">
                 <p class="idx">01 / FEATURED PROJECT · LIVE WEBSITE</p>
-                <h3 class="ttl">Alec Mishory —<br>Website</h3>
-                <p class="desc ink" style="--fs:18;--tw:440">A personal website designed and developed for my father, an art historian and author</p>
+                <h3 class="ttl">Alec Mishory -<br>Website</h3>
+                <p class="desc" style="--fs:17;--tw:428">A lifetime of looking beyond the canvas.</p>
               </div>
               <div class="tile" style="--w:475;--h:261;--bg:#000;--curtain:var(--yellow)">
                 <img class="art" src="assets/img/logo-header.svg" width="333" height="90" alt="" style="--ax:37;--ay:77;--aw:401;--ah:108">
@@ -340,7 +147,7 @@
               <div class="cell label pov-label" style="--px:20;--pt:20;--gt:20;--gd:26">
                 <p class="idx">03 / BRANDING</p>
                 <h3 class="ttl">Point of View</h3>
-                <p class="desc" style="--fs:17">A hotel for creatives</p>
+                <p class="desc" style="--fs:17;--tw:318">Room for inspiration.</p>
               </div>
             </article>
           </div>
@@ -351,7 +158,7 @@
             <div class="cell label" style="--px:20;--pt:20;--gt:8;--gd:16">
               <p class="idx">02 / UX/UI</p>
               <h3 class="ttl">Bondog</h3>
-              <p class="desc" style="--fs:16">An app connecting parents with dog-handlers.</p>
+              <p class="desc" style="--fs:17;--tw:399.8">Sometimes, the best connection has four paws.</p>
             </div>
             <div class="tile bondog-tile" style="--w:469;--h:292;--bg:#b9cfe7;--curtain:var(--blue)">
               <img class="art" src="assets/img/bondog-splash.webp" width="500" height="535" alt="" style="--ax:114.5;--ay:17.5;--aw:240;--ah:257">
@@ -367,21 +174,21 @@
           <div class="cell label" style="--px:23;--pt:20;--gt:29;--gd:25">
             <p class="idx small">04 / COMPLEX INTERFACE</p>
             <h3 class="ttl">MOVO</h3>
-            <p class="desc" style="--fs:18">Autonomous car rental<br>management</p>
+            <p class="desc" style="--fs:17;--tw:190">Everything in motion. Nothing overlooked.</p>
           </div>
           <div class="tile" style="--w:477;--h:235;--bg:#f2d8db;--curtain:var(--yellow)">
             <img class="art" src="assets/img/movo-mockup.webp" width="920" height="919" alt="" style="--ax:11.6;--ay:-80.4;--aw:459;--ah:459">
             <span class="curtain"></span>
           </div>
         </article>
-        <article class="project" data-project-modal data-overlay="bauhaus" aria-label="Bauhaus typeface — Typography" data-modal-title="Bauhaus typeface" data-modal-description="A personal experiment in Hebrew typography, inspired by my love of geometric design. Using a modular grid, parallel lines and curves, I explored how simple shapes could come together to form an entire Hebrew alphabet.">
+        <article class="project" data-project-modal data-overlay="bauhaus" aria-label="Bauhaus typeface — Typography" data-modal-title="Bauhaus typeface" data-modal-description="A personal typography project inspired by my love of geometric modern design. Using a modular grid, parallel lines and curves, I created a complete Hebrew alphabet.">
           <div class="cell label" style="--px:20;--pt:18;--gt:15;--gd:18">
             <p class="idx">05 / TYPOGRAPHY</p>
             <h3 class="ttl">Bauhaus<br>typeface</h3>
-            <p class="desc" style="--fs:15">An exploration of geometric form</p>
+            <p class="desc" style="--fs:17;--tw:268.52">Familiar letters. Unexpected forms.</p>
           </div>
           <div class="tile bauhaus-tile" style="--w:232;--h:234;--bg:var(--olive);--curtain:var(--red)">
-            <img class="art" src="assets/img/bauhaus-exercise.webp" width="480" height="536" alt="" style="--ax:26.7;--ay:20.3;--aw:177.6;--ah:198.4">
+            <img class="art" src="assets/img/bauhaus-alphabet.png" width="1276" height="1596" alt="Geometric Hebrew alphabet" style="--ax:26.7;--ay:20.3;--aw:177.6;--ah:198.4">
             <span class="curtain"></span>
           </div>
         </article>
@@ -401,7 +208,7 @@
           <div class="cell label" style="--px:20;--pt:18;--gt:20;--gd:9">
             <p class="idx">06 / WEB DESIGN</p>
             <h3 class="ttl">Re:Fit</h3>
-            <p class="desc" style="--fs:16">A website promoting a more responsible<br>relationship with clothing.</p>
+            <p class="desc" style="--fs:17;--tw:420">Every garment deserves another chapter.</p>
           </div>
           <div class="tile refit-tile" style="--w:476;--h:316;--bg:#4d1737;--curtain:var(--blue)">
             <img class="art" src="assets/img/refit-logo.png" width="1456" height="420" alt="Re:Fit logo" style="--ax:-116;--ay:62;--aw:662;--ah:192">
@@ -446,8 +253,8 @@
           <!-- TODO: replace with the real contact URLs -->
           <ul>
             <li><a href="mailto:mishory@gmail.com">Email</a></li>
-            <li><a href="https://www.linkedin.com/in/inbalmishory/" rel="noopener">LinkedIn</a></li>
-            <li><a href="https://www.instagram.com/inbalmishory.design/" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.linkedin.com/in/inbalmishory/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/inbalmishory.design/" target="_blank" rel="noopener">Instagram</a></li>
           </ul>
         </div>
       </div>
@@ -457,7 +264,7 @@
 
   <dialog class="project-modal project-overlay" aria-labelledby="modal-title" aria-describedby="modal-description">
     <div class="modal-panel">
-      <button class="modal-close" type="button" aria-label="Close project details">Close ×</button>
+      <button class="modal-close" type="button" aria-label="Close project details">×</button>
       <p class="modal-category"></p>
       <h2 class="modal-title" id="modal-title"></h2>
       <p class="modal-description" id="modal-description"></p>
@@ -509,7 +316,7 @@
         </div>
         <div class="modal-detail-text">
           <p style="--x:41;--y:505;--w:301;--fs:16"><strong>The challenge</strong>Helping shift managers identify issues, prioritize alerts and assign them to the right teams.</p>
-          <p style="--x:391;--y:505;--w:300;--fs:16"><strong>My role</strong>Designing the alerts system, maintaining design consistency across the team, organizing components and building interactive prototypes.</p>
+          <p style="--x:380.67;--y:505;--w:320.67;--fs:16"><strong>My role</strong>Designing the alerts system, maintaining design consistency across the team, organizing components and building interactive prototypes.</p>
           <p style="--x:740;--y:505;--w:300;--fs:16"><strong>Design approach</strong>Clear information hierarchy and color-coded alerts for quick, informed decision-making.</p>
         </div>
       </div>

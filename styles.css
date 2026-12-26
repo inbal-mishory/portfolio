@@ -107,9 +107,9 @@ a {
 
 .nav a:hover,
 .nav a:focus-visible {
-  text-decoration: underline;
+  /* text-decoration: underline;
   text-underline-offset: 0.25em;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 2px; */
 }
 
 .language {
@@ -123,9 +123,9 @@ a {
 
 .language:hover,
 .language:focus-visible {
-  text-decoration: underline;
+  /* text-decoration: underline;
   text-underline-offset: 0.25em;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 2px; */
 }
 
 html[dir="rtl"] .language {
@@ -160,20 +160,7 @@ html[dir="rtl"] .language {
   cursor: pointer;
 }
 
-.project-trigger {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  opacity: 0;
-}
-
-.project-trigger:focus-visible {
-  opacity: 1;
+.project .label[role="button"]:focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: -5px;
 }
@@ -312,9 +299,9 @@ html[dir="rtl"] .language {
 
 .links a:hover,
 .links a:focus-visible {
-  text-decoration: underline;
+  /* text-decoration: underline;
   text-underline-offset: 0.2em;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 2px; */
 }
 
 /* Hover-to-reveal tiles */
@@ -374,7 +361,7 @@ img.art.portrait {
 
 .tile:hover .curtain,
 .project:hover .curtain,
-.project:focus-visible .curtain {
+.project:focus-within .curtain {
   transform: translateX(var(--slide, 100%));
 }
 
@@ -385,9 +372,9 @@ img.art.portrait {
 
 .project:hover .label .ttl,
 .project:focus-visible .label .ttl {
-  text-decoration: underline;
+  /* text-decoration: underline;
   text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.12em;
+  text-underline-offset: 0.12em; */
 }
 
 .project-modal {
@@ -395,7 +382,7 @@ img.art.portrait {
   max-width: none;
   max-height: calc(100vh - 32px);
   padding: 0;
-  border: 5px solid var(--ink);
+  /* border: 5px solid var(--ink); */
   background: #fff;
   color: var(--ink);
 }
@@ -419,7 +406,7 @@ img.art.portrait {
   width: 44px;
   height: 44px;
   margin: -12px -12px 0 16px;
-  border: 2px solid var(--ink);
+  /* border: 2px solid var(--ink); */
   background: #fff;
   color: var(--ink);
   font: inherit;
@@ -485,7 +472,7 @@ img.art.portrait {
   height: 44px;
   transform: translateY(-50%);
   place-items: center;
-  border: 2px solid var(--ink);
+  /* border: 2px solid var(--ink); */
   border-radius: 50%;
   background: #fff;
   font: inherit;
@@ -629,19 +616,6 @@ html[dir="rtl"] .modal-count {
     position: relative;
   }
 
-  .project-trigger {
-    position: static;
-    align-self: flex-start;
-    width: auto;
-    height: auto;
-    padding: 8px 12px;
-    border: 2px solid var(--ink);
-    background: #fff;
-    color: var(--ink);
-    font: inherit;
-    opacity: 1;
-  }
-
   .t {
     position: static;
     white-space: normal;
@@ -711,3 +685,191 @@ html[dir="rtl"] .modal-count {
   }
 }
 
+/* PROJECT OVERLAY frames — Portfolio.fig, 26 Dec 2026.
+   Position the artwork and captions in the reference canvas, without changing the page grid. */
+dialog.project-modal[data-overlay] {
+  width: min(1080px, calc(100vw - 32px), calc((100dvh - 32px) * 1080 / 710));
+  height: auto;
+  aspect-ratio: 1080 / 710;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  box-shadow: inset 0 0 0 4px var(--ink);
+  container-type: inline-size;
+  overflow: hidden;
+}
+dialog.project-modal[data-overlay] .modal-panel {
+  --u: calc(100cqw / 1080);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+}
+dialog.project-modal[data-overlay] [hidden] { display: none !important; }
+dialog.project-modal[data-overlay] .modal-title {
+  position: absolute;
+  top: calc(var(--title-y) * var(--u));
+  inset-inline-start: calc(var(--title-x) * var(--u));
+  inset-inline-end: calc(80 * var(--u));
+  margin: 0;
+  font: 400 calc(var(--title-fs) * var(--u)) / 1.18 "Federo", Arial, sans-serif;
+  text-align: start;
+}
+dialog.project-modal[data-overlay] .modal-description {
+  position: absolute;
+  top: calc(var(--description-y) * var(--u));
+  left: calc(var(--description-x) * var(--u));
+  width: calc(var(--description-w) * var(--u));
+  margin: 0;
+  color: var(--ink);
+  font: 400 calc(var(--description-fs) * var(--u)) / 1.25 "Space Grotesk", Arial, sans-serif;
+  text-align: start;
+}
+dialog.project-modal[data-overlay] .modal-divider {
+  position: absolute;
+  top: calc(var(--divider-y) * var(--u));
+  left: calc(var(--divider-x) * var(--u));
+  width: calc(var(--divider-w) * var(--u));
+  height: calc(2 * var(--u));
+  background: var(--ink);
+}
+dialog.project-modal[data-overlay] .modal-close {
+  position: absolute;
+  left: calc(var(--close-x) * var(--u));
+  top: calc(var(--close-y) * var(--u));
+  right: auto;
+  display: grid;
+  place-items: center;
+  float: none;
+  width: calc(36 * var(--u));
+  height: calc(36 * var(--u));
+  z-index: 3;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+  font: 500 calc(var(--close-fs) * var(--u)) / 1 "Space Grotesk", Arial, sans-serif;
+  cursor: pointer;
+}
+dialog.project-modal[data-overlay] .modal-detail-gallery,
+dialog.project-modal[data-overlay] .modal-detail-text { display: contents; }
+dialog.project-modal[data-overlay] .modal-detail-gallery img {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  display: block;
+  object-fit: var(--fit, cover);
+  object-position: var(--position, center);
+}
+dialog.project-modal[data-overlay] .modal-detail-text p {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  margin: 0;
+  color: #000;
+  font: 400 calc(var(--fs) * var(--u)) / 1.23 "Space Grotesk", Arial, sans-serif;
+  text-align: start;
+  overflow-wrap: break-word;
+}
+dialog.project-modal[data-overlay] .modal-detail-text strong { display: block; font-weight: 700; }
+dialog.project-modal[data-overlay] .modal-link {
+  position: absolute;
+  top: calc(var(--link-y) * var(--u));
+  left: calc(var(--link-x) * var(--u));
+  width: calc(var(--link-w) * var(--u));
+  min-height: calc(var(--link-h) * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: calc(8 * var(--u));
+  color: #fff;
+  background: var(--ink);
+  font: 700 calc(20 * var(--u)) / 1.3 "Space Grotesk", Arial, sans-serif;
+  white-space: nowrap;
+  text-decoration: none;
+}
+dialog.project-modal[data-overlay] .modal-link[aria-disabled="true"] { cursor: not-allowed; }
+dialog.project-modal[data-overlay] .modal-link:not([aria-disabled="true"]):hover { background: var(--blue); }
+dialog.project-modal[data-overlay]:lang(he) .modal-description,
+dialog.project-modal[data-overlay]:lang(he) .modal-detail-text p {
+  font-family: "Helvetica LT Pro", Arial, sans-serif;
+}
+dialog.project-modal[data-overlay]:lang(he) .modal-link {
+  font: 700 calc(18 * var(--u)) / 1.3 "Helvetica LT Pro", Arial, sans-serif;
+}
+@media (max-width: 760px), (max-height: 520px) {
+  dialog.project-modal[data-overlay] {
+    width: min(1080px, calc(100vw - 24px));
+    height: min(710px, calc(100dvh - 24px));
+    aspect-ratio: auto;
+  }
+  dialog.project-modal[data-overlay] .modal-panel { padding: 24px; overflow: auto; }
+  dialog.project-modal[data-overlay] .modal-close {
+    position: sticky;
+    top: 0;
+    left: auto;
+    margin-inline-start: auto;
+    margin-bottom: -36px;
+    width: 36px;
+    height: 36px;
+    background: #fff;
+  }
+  dialog.project-modal[data-overlay] .modal-close { font-size: 32px; }
+  dialog.project-modal[data-overlay] .modal-title {
+    position: static;
+    margin-bottom: 12px;
+    padding-inline-end: 40px;
+    font-size: clamp(26px, 5vw, 40px);
+  }
+  dialog.project-modal[data-overlay] .modal-description {
+    position: static;
+    width: auto;
+    margin: 0 0 16px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  dialog.project-modal[data-overlay] .modal-divider { position: static; width: 100%; height: 2px; margin-bottom: 20px; }
+  dialog.project-modal[data-overlay] .modal-detail-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    justify-items: center;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  dialog.project-modal:is([data-overlay="bondog"],[data-overlay="pov"]) .modal-detail-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  dialog.project-modal[data-overlay] .modal-detail-gallery img {
+    position: static;
+    width: min(100%, 500px);
+    height: auto;
+    object-fit: contain;
+  }
+  dialog.project-modal[data-overlay="alec"] .modal-detail-gallery img[src$="alec-pic1.png"] { width: min(100%, 180px); }
+  dialog.project-modal[data-overlay] .modal-detail-text { display: grid; gap: 16px; margin-bottom: 24px; }
+  dialog.project-modal[data-overlay] .modal-detail-text p {
+    position: static;
+    width: auto;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  dialog.project-modal[data-overlay] .modal-link,
+  dialog.project-modal[data-overlay]:lang(he) .modal-link {
+    position: static;
+    width: fit-content;
+    min-height: 0;
+    margin-inline-start: auto;
+    padding: 10px 14px;
+    font-size: 17px;
+  }
+}

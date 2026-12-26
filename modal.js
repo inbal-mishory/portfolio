@@ -18,13 +18,11 @@ const isHebrew = document.documentElement.lang === "he";
 const labels = isHebrew
   ? {
       open: "פתיחת פרטי הפרויקט",
-      viewDetails: "לצפייה בפרטים",
       image: "תמונה",
       visit: "לצפייה באתר הפרויקט",
     }
   : {
       open: "Open project details",
-      viewDetails: "View details",
       image: "Image",
       visit: "Visit project website",
     };
@@ -62,6 +60,7 @@ function showOverlay(project) {
 }
 
 function openProject(project) {
+  if (dialog.open) return;
   const title = project.querySelector(".ttl").innerText.replace(/\s+/g, " ").trim();
   const descriptionElement = project.querySelector(".desc");
   const description = isProjectOverlay
@@ -129,22 +128,26 @@ function openProject(project) {
     modalLink.hidden = true;
   }
 
-  projectTriggers.get(project).focus({ preventScroll: true });
+  projectTriggers.get(project)?.focus({ preventScroll: true });
   dialog.showModal();
   dialog.querySelector(".modal-panel").scrollTop = 0;
   closeButton.focus({ preventScroll: true });
 }
 
 document.querySelectorAll("[data-project-modal]").forEach((project) => {
-  const trigger = document.createElement("button");
-  trigger.className = "project-trigger";
-  trigger.type = "button";
+  const trigger = project.querySelector(".label");
+  trigger.setAttribute("role", "button");
+  trigger.tabIndex = 0;
   trigger.setAttribute("aria-haspopup", "dialog");
   const title = project.querySelector(".ttl").innerText.replace(/\s+/g, " ").trim();
   trigger.setAttribute("aria-label", `${labels.open}: ${title}`);
-  trigger.textContent = labels.viewDetails;
-  project.querySelector(".label").append(trigger);
   projectTriggers.set(project, trigger);
+
+  trigger.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    if (!event.repeat) openProject(project);
+  });
 
   project.addEventListener("click", (event) => {
     if (event.target.closest("a")) return;
