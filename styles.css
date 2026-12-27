@@ -762,6 +762,7 @@ dialog.project-modal[data-overlay] .modal-detail-gallery img {
   position: absolute;
   left: calc(var(--x) * var(--u));
   top: calc(var(--y) * var(--u));
+  right: calc(var(--x) * var(--u));
   width: calc(var(--w) * var(--u));
   height: calc(var(--h) * var(--u));
   display: block;
